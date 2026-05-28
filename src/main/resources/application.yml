@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: admin-dashboard
+
+  # 처음에는 DB/Redis 없이도 앱이 뜨도록 자동설정을 끕니다.
+  # 실제 DB/Redis 를 연결할 때 해당 줄을 지우고 아래 datasource / redis 블록을 채우세요.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+
+  # ──────────── JDBC (사용시 주석 해제 + 드라이버 의존성 추가) ────────────
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/yourdb
+  #   username: youruser
+  #   password: yourpass
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ──────────── Redis (사용시 주석 해제) ────────────
+  # data:
+  #   redis:
+  #     host: localhost
+  #     port: 6379
+  #     # password: ""
+
+  thymeleaf:
+    cache: false   # 개발 중 템플릿 변경 즉시 반영
+
+logging:
+  level:
+    com.example.dashboard: INFO
